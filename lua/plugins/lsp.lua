@@ -25,6 +25,24 @@ lspconfig.rust_analyzer.setup {
   },
 }
 
+lspconfig.cssls.setup{}
+lspconfig.html.setup{}
+
+lspconfig.tailwindcss.setup({
+  settings = {
+    tailwindCSS = {
+      experimental = {
+        classRegex = {
+          "tw`([^`]*)",       -- For twin.macro
+          'tw="([^"]*)',      -- For tw prop
+          "tw\\.\\w+`([^`]*)", -- For tw. variant
+          "cn\\(([^)]*)\\)",  -- For tailwind-variants or clsx
+        },
+      },
+    },
+  },
+})
+
 -- Setup Ruff Linter
 lspconfig.ruff.setup {
   init_options = {
